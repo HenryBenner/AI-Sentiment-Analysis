@@ -1,0 +1,27 @@
+name: Complete one-time project copy
+on:
+  push:
+    paths:
+      - '.github/workflows/copy-models-once.yml'
+permissions:
+  contents: write
+jobs:
+  copy-models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy and verify original model binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p models
+          SOURCE="https://raw.githubusercontent.com/PowerSixxx/cse3521-sentiment/d23f6b3f2313ca47d59c1970790e450702b370ad/models"
+          curl --fail --location --silent --show-error --retry 3 "$SOURCE/ffnn_complete.joblib" --output models/ffnn_complete.joblib
+          curl --fail --location --silent --show-error --retry 3 "$SOURCE/naive_bayes_bow.joblib" --output models/naive_bayes_bow.joblib
+          test "$(git hash-object models/ffnn_complete.joblib)" = "1883c2d8ac3cadc1b7ad2b76e8a686e52396d3e4"
+          test "$(git hash-object models/naive_bayes_bow.joblib)" = "f8ee7739b4b395a29fa150e35ddd07a2ed6c0dbb"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f models/ffnn_complete.joblib models/naive_bayes_bow.joblib
+          git commit -m "Complete copy of original trained models"
+          git push origin HEAD:main
