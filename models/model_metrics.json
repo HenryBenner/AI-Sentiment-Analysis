@@ -1,0 +1,78 @@
+{
+  "test_source": "group_cleaned_seed44.csv",
+  "test_size": 8570,
+  "models": [
+    {
+      "name": "Majority-class baseline",
+      "accuracy": 0.84,
+      "precision_macro": 0.42,
+      "recall_macro": 0.5,
+      "f1_macro": 0.4565,
+      "confusion_matrix": [
+        [
+          0,
+          1371
+        ],
+        [
+          0,
+          7199
+        ]
+      ],
+      "training_seconds": 0.01
+    },
+    {
+      "name": "Multinomial Naive Bayes (BoW)",
+      "accuracy": 0.9156,
+      "precision_macro": 0.8349,
+      "recall_macro": 0.8707,
+      "f1_macro": 0.8511,
+      "confusion_matrix": [
+        [
+          1103,
+          268
+        ],
+        [
+          455,
+          6744
+        ]
+      ],
+      "training_seconds": 44.85
+    },
+    {
+      "name": "Logistic Regression (TF-IDF)",
+      "accuracy": 0.9293,
+      "precision_macro": 0.8611,
+      "recall_macro": 0.8862,
+      "f1_macro": 0.8729,
+      "confusion_matrix": [
+        [
+          1128,
+          243
+        ],
+        [
+          363,
+          6836
+        ]
+      ],
+      "training_seconds": null
+    },
+    {
+      "name": "Feedforward Neural Network (TF-IDF)",
+      "accuracy": 0.9317,
+      "precision_macro": 0.865,
+      "recall_macro": 0.8918,
+      "f1_macro": 0.8776,
+      "confusion_matrix": [
+        [
+          1142,
+          229
+        ],
+        [
+          356,
+          6843
+        ]
+      ],
+      "training_seconds": null
+    }
+  ]
+}
